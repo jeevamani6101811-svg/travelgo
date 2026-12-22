@@ -1,0 +1,16 @@
+<footer class="bg-white border-top py-4 mt-auto">
+  <div class="container">
+    <div class="row align-items-center gy-2">
+      <div class="col-md-6 text-center text-md-start">
+        <span class="fw-bold text-primary">TravelGo</span>
+        <span class="text-muted small ms-2">&copy; 2026 TravelGo. All rights reserved.</span>
+      </div>
+      <div class="col-md-6 text-center text-md-end small text-muted">
+        <a href="{{ url_for('booking.search', category='flight') }}" class="text-decoration-none text-muted me-3">Flights</a>
+        <a href="{{ url_for('booking.search', category='train') }}" class="text-decoration-none text-muted me-3">Trains</a>
+        <a href="{{ url_for('booking.search', category='bus') }}" class="text-decoration-none text-muted me-3">Buses</a>
+        <a href="{{ url_for('booking.search', category='hotel') }}" class="text-decoration-none text-muted">Hotels</a>
+      </div>
+    </div>
+  </div>
+</footer>

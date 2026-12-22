@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Select Seats — TravelGo{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h4 class="fw-bold mb-1">Select Your Seat / Room</h4>
+        <p class="text-muted small mb-4">{{ item.operator }} ({{ item.origin }} &rarr; {{ item.destination }})</p>
+
+        <div class="d-flex gap-4 small mb-4">
+          <span><span class="tg-seat-legend bg-white border"></span> Available</span>
+          <span><span class="tg-seat-legend bg-primary"></span> Selected</span>
+          <span><span class="tg-seat-legend bg-secondary opacity-50"></span> Occupied</span>
+        </div>
+
+        <div class="tg-seat-grid mx-auto" id="seatGrid">
+          {% set occupied = ['1B', '2C', '3A'] %}
+          {% for row in ['1', '2', '3', '4', '5'] %}
+            {% for col in ['A', 'B', 'C', 'D'] %}
+              {% set seat_id = row ~ col %}
+              <button type="button"
+                class="btn tg-seat-btn {% if seat_id in occupied %}btn-secondary disabled opacity-50{% else %}btn-outline-primary{% endif %}"
+                data-seat="{{ seat_id }}"
+                {% if seat_id in occupied %}disabled{% endif %}>
+                {{ seat_id }}
+              </button>
+            {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h5 class="fw-bold mb-3">Trip Summary</h5>
+        <ul class="list-unstyled small text-muted mb-4">
+          <li class="mb-2"><strong>Operator:</strong> {{ item.operator }}</li>
+          <li class="mb-2"><strong>Route:</strong> {{ item.origin }} &rarr; {{ item.destination }}</li>
+          <li class="mb-2"><strong>Date:</strong> {{ travel_date }}</li>
+          <li class="mb-2"><strong>Selected Seat:</strong> <span id="selectedSeatLabel" class="fw-bold text-primary">None</span></li>
+          <li class="fs-5 fw-bold text-dark mt-3">Total: ${{ item.price }}</li>
+        </ul>
+
+        <form action="{{ url_for('booking.passenger_details') }}" method="POST">
+          <input type="hidden" name="category" value="{{ category }}">
+          <input type="hidden" name="item_id" value="{{ item.id }}">
+          <input type="hidden" name="travel_date" value="{{ travel_date }}">
+          <input type="hidden" name="seats" id="selectedSeatInput" value="1A">
+          <div class="d-grid">
+            <button type="submit" id="continueToPassengerBtn" class="btn btn-primary btn-lg fs-6 fw-semibold">
+              Continue to Passenger Details
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

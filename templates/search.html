@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Search Travel Options — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="tg-page-header">
+  <div class="container">
+    <h1 class="h2 fw-bold mb-1"><i class="bi bi-search me-2"></i>Search Buses, Trains, Flights &amp; Hotels</h1>
+    <p class="mb-0 text-white text-opacity-90">Compare live fares, availability, and travel details in one view.</p>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Filter Form -->
+  <div class="tg-card p-4 mb-4">
+    <form action="{{ url_for('search') }}" method="get" class="row g-3 align-items-end">
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="type">Travel Type</label>
+        <select class="form-select" id="type" name="type">
+          <option value="all" {% if travel_type == 'all' %}selected{% endif %}>All Types</option>
+          <option value="flight" {% if travel_type == 'flight' %}selected{% endif %}>Flights</option>
+          <option value="train" {% if travel_type == 'train' %}selected{% endif %}>Trains</option>
+          <option value="bus" {% if travel_type == 'bus' %}selected{% endif %}>Buses</option>
+          <option value="hotel" {% if travel_type == 'hotel' %}selected{% endif %}>Hotels</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="origin">From</label>
+        <input type="text" class="form-control" id="origin" name="origin" value="{{ origin }}" placeholder="Origin city">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="destination">To / City</label>
+        <input type="text" class="form-control" id="destination" name="destination" value="{{ destination }}" placeholder="Destination">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="departure_date">Departure</label>
+        <input type="date" class="form-control" id="departure_date" name="departure_date" value="{{ departure_date }}" min="{{ today_str }}">
+      </div>
+      <div class="col-4 col-md-1">
+        <label class="form-label" for="passengers">Pax</label>
+        <input type="number" class="form-control" id="passengers" name="passengers" value="{{ passengers }}" min="1" max="10">
+      </div>
+      <div class="col-4 col-md-1">
+        <label class="form-label" for="max_price">Max {{ currency }}</label>
+        <input type="number" class="form-control" id="max_price" name="max_price" value="{{ max_price }}" min="1" step="1" placeholder="Any">
+      </div>
+      <div class="col-4 col-md-2">
+        <label class="form-label" for="sort_by">Sort By</label>
+        <select class="form-select" id="sort_by" name="sort_by">
+          <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+          <option value="rating_desc" {% if sort_by == 'rating_desc' %}selected{% endif %}>Top Rated</option>
+          <option value="date_asc" {% if sort_by == 'date_asc' %}selected{% endif %}>Earliest Date</option>
+        </select>
+      </div>
+      <div class="col-12 d-flex justify-content-end gap-2">
+        <a href="{{ url_for('search') }}" class="btn btn-light border rounded-3">Clear Filters</a>
+        <button type="submit" class="btn btn-tg-primary px-4"><i class="bi bi-funnel me-1"></i>Apply Search</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Result Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">{{ results|length }} Result{% if results|length != 1 %}s{% endif %} Found</h5>
+    {% if return_date %}
+      <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">
+        Return date selected: {{ return_date }}
+      </span>
+    {% endif %}
+  </div>
+
+  {% if results %}
+    <div class="d-grid gap-3">
+      {% for item in results %}
+        <div class="tg-card tg-card-hover p-4">
+          <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span class="tg-type-pill tg-type-{{ item.travel_type }}">
+                  <i class="bi {% if item.travel_type == 'flight' %}bi-airplane-fill{% elif item.travel_type == 'train' %}bi-train-front-fill{% elif item.travel_type == 'bus' %}bi-bus-front-fill{% else %}bi-building-fill{% endif %}"></i>
+                  {{ item.travel_type }}
+                </span>
+                <span class="fw-semibold text-primary">{{ item.provider_name }}</span>
+                <span class="text-muted small">&middot; {{ item.seat_class }}</span>
+                <span class="small ms-1"><i class="bi bi-star-fill text-warning me-1"></i>{{ '%.1f'|format(item.rating) }}</span>
+                {% if item.exact_date_match %}
+                  <span class="badge bg-success-subtle text-success rounded-pill">Exact Date</span>
+                {% endif %}
+              </div>
+              <h5 class="fw-bold mb-1">{{ item.title }}</h5>
+              <div class="d-flex flex-wrap align-items-center gap-3 small mb-2">
+                {% if item.travel_type == 'hotel' %}
+                  <span><i class="bi bi-geo-alt-fill text-primary me-1"></i><strong>{{ item.destination }}</strong></span>
+                  <span><i class="bi bi-calendar3 me-1 text-muted"></i>Check-in: {{ item.departure_date }} ({{ item.departure_time }})</span>
+                  <span><i class="bi bi-door-open me-1 text-muted"></i>Check-out: {{ item.arrival_time }}</span>
+                {% else %}
+                  <span class="fw-bold fs-6">{{ item.origin }} <i class="bi bi-arrow-right text-primary mx-1"></i> {{ item.destination }}</span>
+                  <span><i class="bi bi-calendar3 me-1 text-muted"></i>{{ item.departure_date }}</span>
+                  <span><i class="bi bi-clock me-1 text-muted"></i>{{ item.departure_time }} – {{ item.arrival_time }} ({{ item.duration }})</span>
+                {% endif %}
+              </div>
+              {% if item.description %}
+                <p class="small text-muted mb-2">{{ item.description }}</p>
+              {% endif %}
+              {% if item.amenities %}
+                <div>
+                  {% for amenity in item.amenities %}
+                    <span class="tg-amenity-chip"><i class="bi bi-check2 text-primary me-1"></i>{{ amenity }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+            <div class="col-lg-4 text-lg-end border-top border-lg-0 pt-3 pt-lg-0">
+              <div class="fs-3 fw-bold text-primary">{{ item.price|currency }}</div>
+              <div class="small text-muted mb-2">
+                per {% if item.travel_type == 'hotel' %}room / night{% else %}passenger{% endif %}
+                {% if passengers > 1 %}
+                  &middot; Est. {{ (item.price * passengers)|currency }} for {{ passengers }}
+                {% endif %}
+              </div>
+              <div class="mb-3">
+                <span class="badge {% if item.available_seats <= 10 %}bg-warning-subtle text-warning-emphasis{% else %}bg-success-subtle text-success{% endif %} rounded-pill px-3 py-1">
+                  <i class="bi bi-check-circle me-1"></i>{{ item.available_seats }} {% if item.travel_type == 'hotel' %}rooms{% else %}seats{% endif %} available
+                </span>
+              </div>
+              <a href="{{ url_for('book', listing_id=item.listing_id, passengers=passengers, departure_date=departure_date or item.departure_date, return_date=return_date) }}" class="btn btn-tg-primary px-4">
+                Select &amp; Book <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="tg-card p-5 text-center">
+      <i class="bi bi-search fs-1 text-muted d-block mb-3"></i>
+      <h5 class="fw-bold">No matching travel options found</h5>
+      <p class="text-muted mb-3">Try broadening your destination, removing date filters, or switching travel type.</p>
+      <a href="{{ url_for('search') }}" class="btn btn-tg-outline">Reset Search</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

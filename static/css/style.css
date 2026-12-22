@@ -1,0 +1,443 @@
+/* ==========================================================================
+   TravelGo — Professional Blue, White & Light-Grey Cloud Travel Theme
+   ========================================================================== */
+
+:root {
+  --tg-primary: #0d47a1;
+  --tg-primary-mid: #1565c0;
+  --tg-primary-bright: #1e88e5;
+  --tg-primary-soft: #e8f1fc;
+  --tg-accent: #0ea5e9;
+  --tg-bg: #f4f6f9;
+  --tg-surface: #ffffff;
+  --tg-border: #e2e8f0;
+  --tg-text: #1e293b;
+  --tg-muted: #64748b;
+  --tg-success: #0f766e;
+  --tg-danger: #c62828;
+  --tg-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --tg-shadow-md: 0 10px 30px rgba(13, 71, 161, 0.08);
+  --tg-shadow-lg: 0 20px 50px rgba(13, 71, 161, 0.14);
+  --tg-radius: 16px;
+  --tg-radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--tg-bg);
+  color: var(--tg-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* ---------------- Navbar ---------------- */
+.tg-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--tg-border);
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.25s ease;
+}
+
+.tg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--tg-primary) !important;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.tg-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--tg-primary), var(--tg-accent));
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 12px rgba(13, 71, 161, 0.25);
+}
+
+.tg-navbar .nav-link {
+  color: #334155;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 9px;
+  transition: all 0.2s ease;
+}
+
+.tg-navbar .nav-link:hover,
+.tg-navbar .nav-link.active {
+  color: var(--tg-primary);
+  background-color: var(--tg-primary-soft);
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-tg-primary {
+  background: linear-gradient(135deg, var(--tg-primary), var(--tg-primary-bright));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--tg-radius-sm);
+  padding: 0.62rem 1.35rem;
+  box-shadow: 0 6px 16px rgba(21, 101, 192, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-tg-primary:hover,
+.btn-tg-primary:focus {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(21, 101, 192, 0.34);
+}
+
+.btn-tg-outline {
+  border: 1.5px solid var(--tg-primary-bright);
+  color: var(--tg-primary);
+  background: #fff;
+  font-weight: 600;
+  border-radius: var(--tg-radius-sm);
+  padding: 0.58rem 1.2rem;
+  transition: all 0.18s ease;
+}
+
+.btn-tg-outline:hover {
+  background: var(--tg-primary-soft);
+  color: var(--tg-primary);
+  transform: translateY(-1px);
+}
+
+/* ---------------- Hero Section ---------------- */
+.tg-hero {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      100deg,
+      rgba(9, 32, 74, 0.88) 0%,
+      rgba(13, 71, 161, 0.68) 48%,
+      rgba(14, 165, 233, 0.28) 100%
+    ),
+    url("../images/hero-banner.jpg") center / cover no-repeat;
+  padding: 4.5rem 0 6.5rem;
+}
+
+.tg-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.1rem;
+}
+
+.tg-hero h1 {
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4.3vw, 3.45rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.18);
+}
+
+.tg-hero-subtitle {
+  font-size: 1.12rem;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 600px;
+}
+
+/* ---------------- Floating Search Card ---------------- */
+.tg-search-wrapper {
+  margin-top: -4.2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.tg-search-card {
+  background: var(--tg-surface);
+  border-radius: 20px;
+  box-shadow: var(--tg-shadow-lg);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.tg-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tg-mode-tab {
+  border: 1px solid var(--tg-border);
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.52rem 1.1rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tg-mode-tab:hover {
+  border-color: var(--tg-primary-bright);
+  color: var(--tg-primary);
+}
+
+.tg-mode-tab.active {
+  background: var(--tg-primary);
+  border-color: var(--tg-primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(13, 71, 161, 0.24);
+}
+
+/* ---------------- Category & Listing Cards ---------------- */
+.tg-card {
+  background: var(--tg-surface);
+  border: 1px solid var(--tg-border);
+  border-radius: var(--tg-radius);
+  box-shadow: var(--tg-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.tg-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--tg-shadow-md);
+  border-color: #bfdbfe;
+}
+
+.tg-category-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--tg-primary-soft);
+  color: var(--tg-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.tg-card-hover:hover .tg-category-icon {
+  background: var(--tg-primary);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.tg-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+}
+
+.tg-type-flight { background: #e0f2fe; color: #0369a1; }
+.tg-type-train  { background: #e0e7ff; color: #3730a3; }
+.tg-type-bus    { background: #dbeafe; color: #1d4ed8; }
+.tg-type-hotel  { background: #dcfce7; color: #15803d; }
+
+.tg-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+}
+
+.tg-status-confirmed { background: #dcfce7; color: #166534; }
+.tg-status-cancelled { background: #fee2e2; color: #991b1b; }
+.tg-status-pending   { background: #fef3c7; color: #92400e; }
+
+.tg-amenity-chip {
+  display: inline-block;
+  font-size: 0.76rem;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 6px;
+  padding: 0.22rem 0.55rem;
+  margin: 0.15rem 0.25rem 0.15rem 0;
+}
+
+/* ---------------- Page Header Banner ---------------- */
+.tg-page-header {
+  background: linear-gradient(120deg, var(--tg-primary) 0%, var(--tg-primary-mid) 60%, var(--tg-accent) 100%);
+  color: #fff;
+  padding: 2.5rem 0;
+  margin-bottom: 2rem;
+}
+
+/* ---------------- Forms ---------------- */
+.form-control,
+.form-select {
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  padding: 0.62rem 0.85rem;
+  font-size: 0.95rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--tg-primary-bright);
+  box-shadow: 0 0 0 3.5px rgba(30, 136, 229, 0.14);
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+/* ---------------- Stat Cards (Admin) ---------------- */
+.tg-stat-card {
+  background: var(--tg-surface);
+  border-radius: var(--tg-radius);
+  border: 1px solid var(--tg-border);
+  padding: 1.35rem;
+  box-shadow: var(--tg-shadow-sm);
+}
+
+.tg-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.tg-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.tg-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tg-primary), var(--tg-accent));
+  transition: width 0.6s ease;
+}
+
+/* ---------------- Auth Card ---------------- */
+.tg-auth-card {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--tg-surface);
+  border-radius: 20px;
+  border: 1px solid var(--tg-border);
+  box-shadow: var(--tg-shadow-md);
+  padding: 2.25rem;
+}
+
+/* ---------------- Confirmation Icon ---------------- */
+.tg-confirm-circle {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------- Footer ---------------- */
+.tg-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 3rem 0 1.5rem;
+  margin-top: 4rem;
+}
+
+.tg-footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.tg-footer a:hover {
+  color: #fff;
+}
+
+/* ---------------- Animations ---------------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.06); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s ease both;
+}
+
+.animate-delay-1 { animation-delay: 0.08s; }
+.animate-delay-2 { animation-delay: 0.16s; }
+.animate-delay-3 { animation-delay: 0.24s; }
+
+/* ---------------- Responsive Tweaks ---------------- */
+@media (max-width: 767.98px) {
+  .tg-hero {
+    min-height: 430px;
+    padding: 3rem 0 5.5rem;
+  }
+  .tg-search-card {
+    padding: 1.2rem;
+  }
+  .tg-auth-card {
+    padding: 1.5rem;
+  }
+}

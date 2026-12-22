@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}My Profile — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="tg-page-header">
+  <div class="container">
+    <h1 class="h2 fw-bold mb-1"><i class="bi bi-person-gear me-2"></i>Profile &amp; Notification Settings</h1>
+    <p class="mb-0 text-white text-opacity-90">Keep your contact details, password, and Amazon SNS email subscription up to date.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row g-4">
+    <!-- Profile Form -->
+    <div class="col-lg-7">
+      <div class="tg-card p-4 mb-4">
+        <h5 class="fw-bold mb-3">Personal Information</h5>
+        <form method="post" class="needs-validation" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="update_profile">
+          <div class="mb-3">
+            <label class="form-label">Email Address (Read-only)</label>
+            <input type="email" class="form-control bg-light" value="{{ user.email }}" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="full_name">Full Name</label>
+            <input type="text" class="form-control" id="full_name" name="full_name" value="{{ user.full_name }}" minlength="2" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="phone">Phone Number</label>
+            <input type="tel" class="form-control" id="phone" name="phone" value="{{ user.phone }}" required>
+          </div>
+          <button type="submit" class="btn btn-tg-primary px-4">Save Changes</button>
+        </form>
+      </div>
+
+      <div class="tg-card p-4">
+        <h5 class="fw-bold mb-3">Change Password</h5>
+        <form method="post" class="needs-validation" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="change_password">
+          <div class="mb-3">
+            <label class="form-label" for="current_password">Current Password</label>
+            <input type="password" class="form-control" id="current_password" name="current_password" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="new_password">New Password</label>
+            <input type="password" class="form-control" id="new_password" name="new_password" minlength="8" required>
+            <div class="form-text small">Min 8 characters with uppercase, lowercase, number, and special character.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="confirm_new_password">Confirm New Password</label>
+            <input type="password" class="form-control" id="confirm_new_password" name="confirm_new_password" required>
+          </div>
+          <button type="submit" class="btn btn-tg-outline px-4">Update Password</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Amazon SNS Subscription Status -->
+    <div class="col-lg-5">
+      <div class="tg-card p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-envelope-check text-primary me-2"></i>AWS SNS Email Alerts</h5>
+        <p class="small text-muted">
+          Receive automatic notifications when you register, confirm a booking, or cancel a reservation.
+        </p>
+        <div class="bg-light rounded-3 p-3 mb-3">
+          <div class="small text-muted mb-1">Subscription Status</div>
+          {% if sns_status.status == 'confirmed' %}
+            <span class="tg-status-badge tg-status-confirmed"><i class="bi bi-check-circle-fill"></i>Confirmed &amp; Active</span>
+          {% elif sns_status.status == 'simulated' %}
+            <span class="tg-status-badge tg-status-confirmed"><i class="bi bi-bell-fill"></i>Simulated (Local Demo Mode)</span>
+          {% elif sns_status.status == 'pending' %}
+            <span class="tg-status-badge tg-status-pending"><i class="bi bi-hourglass-split"></i>Pending Confirmation</span>
+          {% elif sns_status.status == 'not_configured' %}
+            <span class="badge bg-secondary rounded-pill px-3 py-2">SNS Not Configured</span>
+          {% else %}
+            <span class="tg-status-badge tg-status-cancelled">{{ sns_status.status|replace('_', ' ')|title }}</span>
+          {% endif %}
+        </div>
+        <form method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="resend_sns">
+          <button type="submit" class="btn btn-tg-outline w-100">
+            <i class="bi bi-send me-1"></i>Subscribe / Resend Confirmation Email
+          </button>
+        </form>
+        <div class="small text-muted mt-3">
+          <strong>Account Role:</strong> <span class="text-capitalize">{{ user.role }}</span><br>
+          <strong>Member Since:</strong> {{ user.created_at|short_date }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

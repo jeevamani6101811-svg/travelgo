@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Confirm Your Booking — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="tg-page-header">
+  <div class="container">
+    <h1 class="h2 fw-bold mb-1"><i class="bi bi-clipboard2-check me-2"></i>Review &amp; Confirm Booking</h1>
+    <p class="mb-0 text-white text-opacity-90">Verify your travel details and passenger information before confirming.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row g-4">
+    <!-- Booking Form -->
+    <div class="col-lg-8">
+      <div class="tg-card p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="tg-type-pill tg-type-{{ listing.travel_type }}">{{ listing.travel_type }}</span>
+            <span class="fw-semibold text-primary">{{ listing.provider_name }}</span>
+          </div>
+          <span class="small text-muted">Listing ID: <code>{{ listing.listing_id }}</code></span>
+        </div>
+        <h4 class="fw-bold mb-2">{{ listing.title }}</h4>
+        <div class="bg-light rounded-3 p-3 small">
+          <div class="row g-2">
+            {% if listing.travel_type == 'hotel' %}
+              <div class="col-sm-6"><span class="text-muted">Location:</span> <strong>{{ listing.destination }}</strong></div>
+              <div class="col-sm-6"><span class="text-muted">Room Type:</span> <strong>{{ listing.seat_class }}</strong></div>
+              <div class="col-sm-6"><span class="text-muted">Check-in / Out:</span> <strong>{{ listing.departure_time }} / {{ listing.arrival_time }}</strong></div>
+            {% else %}
+              <div class="col-sm-6"><span class="text-muted">Route:</span> <strong>{{ listing.origin }} &rarr; {{ listing.destination }}</strong></div>
+              <div class="col-sm-6"><span class="text-muted">Class:</span> <strong>{{ listing.seat_class }}</strong></div>
+              <div class="col-sm-6"><span class="text-muted">Timing:</span> <strong>{{ listing.departure_time }} – {{ listing.arrival_time }} ({{ listing.duration }})</strong></div>
+            {% endif %}
+            <div class="col-sm-6">
+              <span class="text-muted">Availability:</span>
+              <strong class="text-success">{{ listing.available_seats }} {% if listing.travel_type == 'hotel' %}room(s){% else %}seat(s){% endif %} left</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tg-card p-4">
+        <h5 class="fw-bold mb-3">Passenger / Guest Details</h5>
+        <form method="post" class="needs-validation" data-disable-on-submit novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="passenger_name">Primary Passenger / Guest Name *</label>
+              <input type="text" class="form-control" id="passenger_name" name="passenger_name" value="{{ user.full_name if user else '' }}" required minlength="2">
+              <div class="invalid-feedback">Please enter the full name.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="passenger_email">Contact Email *</label>
+              <input type="email" class="form-control" id="passenger_email" name="passenger_email" value="{{ user.email if user else '' }}" required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="passenger_phone">Phone Number *</label>
+              <input type="tel" class="form-control" id="passenger_phone" name="passenger_phone" value="{{ user.phone if user else '' }}" required>
+              <div class="invalid-feedback">Please enter a valid phone number.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="travel_date">{% if listing.travel_type == 'hotel' %}Check-in Date{% else %}Travel Date{% endif %} *</label>
+              <input type="date" class="form-control" id="travel_date" name="travel_date" value="{{ travel_date }}" min="{{ today_str }}" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="booking-passengers">{% if listing.travel_type == 'hotel' %}Rooms{% else %}Passengers{% endif %} *</label>
+              <input type="number" class="form-control" id="booking-passengers" name="passengers" value="{{ passengers }}" min="1" max="{{ max_passengers }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="return_date">{% if listing.travel_type == 'hotel' %}Check-out Date (optional){% else %}Return Date (optional){% endif %}</label>
+              <input type="date" class="form-control" id="return_date" name="return_date" value="{{ return_date }}" min="{{ travel_date or today_str }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="special_requests">Special Requests (optional)</label>
+              <input type="text" class="form-control" id="special_requests" name="special_requests" maxlength="300" placeholder="e.g. Window seat, late check-in">
+            </div>
+            <div class="col-12">
+              <div class="form-check bg-light p-3 rounded-3">
+                <input class="form-check-input ms-0 me-2" type="checkbox" id="accept_terms" name="accept_terms" required>
+                <label class="form-check-label small" for="accept_terms">
+                  I confirm the travel details above are accurate and understand this reservation will be saved {% if is_local_mode %}persistently in local demo storage (<code>instance/demo_data.json</code>){% else %}atomically in Amazon DynamoDB{% endif %}.
+                </label>
+                <div class="invalid-feedback">Please accept the confirmation checkbox to proceed.</div>
+              </div>
+            </div>
+            <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
+              <a href="{{ url_for('search', type=listing.travel_type) }}" class="btn btn-light border rounded-3">
+                <i class="bi bi-arrow-left me-1"></i>Back to Search
+              </a>
+              <button type="submit" class="btn btn-tg-primary btn-lg px-5">
+                <i class="bi bi-check2-circle me-2"></i>Confirm Booking
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Fare Summary Sidebar -->
+    <div class="col-lg-4">
+      <div class="tg-card p-4 position-sticky" style="top: 90px;" id="fare-summary" data-unit-price="{{ listing.price }}" data-fee-percent="{{ service_fee_percent }}" data-currency="{{ currency }}">
+        <h5 class="fw-bold mb-3">Fare Summary</h5>
+        <div class="d-flex justify-content-between small mb-2">
+          <span class="text-muted">Base Fare ({{ listing.price|currency }} &times; <span id="fare-qty-label">{{ passengers }}</span>)</span>
+          <strong id="fare-subtotal">{{ fare.subtotal|currency }}</strong>
+        </div>
+        <div class="d-flex justify-content-between small mb-3">
+          <span class="text-muted">Taxes &amp; Service Fee ({{ service_fee_percent }}%)</span>
+          <strong id="fare-fee">{{ fare.fee|currency }}</strong>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-bold">Total Amount</span>
+          <span class="fs-4 fw-bold text-primary" id="fare-total">{{ fare.total|currency }}</span>
+        </div>
+        <div class="alert alert-primary border-0 small rounded-3 mb-0">
+          <i class="bi bi-envelope-paper-fill me-1"></i>
+          A unique Booking ID is generated on confirmation and {% if is_local_mode %}a simulated notification is logged via <strong>Local SNS Mode</strong>{% else %}an email notification is sent via <strong>Amazon SNS</strong>{% endif %}.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

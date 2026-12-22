@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Registered Users — Admin — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="tg-page-header">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="h2 fw-bold mb-1"><i class="bi bi-people me-2"></i>Registered Users</h1>
+      <p class="mb-0 text-white text-opacity-90">{{ users|length }} account(s) stored in {% if is_local_mode %}local demo storage (<code>instance/demo_data.json</code>){% else %}Amazon DynamoDB{% endif %}.</p>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">&larr; Dashboard</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="tg-card p-4">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light small">
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Bookings</th>
+            <th>SNS Email Status</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+        <tbody class="small">
+          {% for u in users %}
+            <tr>
+              <td class="fw-semibold">{{ u.full_name }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.phone }}</td>
+              <td><span class="badge {% if u.role == 'admin' %}bg-dark{% else %}bg-primary-subtle text-primary{% endif %} text-capitalize">{{ u.role }}</span></td>
+              <td class="fw-bold">{{ u.booking_count }}</td>
+              <td>
+                {% if u.sns_status == 'confirmed' %}
+                  <span class="tg-status-badge tg-status-confirmed">Confirmed</span>
+                {% elif u.sns_status == 'pending' %}
+                  <span class="tg-status-badge tg-status-pending">Pending</span>
+                {% else %}
+                  <span class="badge bg-secondary-subtle text-secondary">{{ u.sns_status|replace('_', ' ')|title }}</span>
+                {% endif %}
+              </td>
+              <td class="text-muted">{{ u.created_at|short_date }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="7" class="text-center text-muted py-4">No registered users yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

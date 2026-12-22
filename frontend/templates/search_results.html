@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results — TravelGo{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="bg-white p-4 rounded-4 shadow-sm mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <span class="badge bg-primary-subtle text-primary mb-1">{{ category | title }}s</span>
+      <h3 class="fw-bold mb-1">
+        {% if origin %}{{ origin }}{% else %}All Origins{% endif %}
+        <i class="bi bi-arrow-right mx-2 text-primary"></i>
+        {% if destination %}{{ destination }}{% else %}All Destinations{% endif %}
+      </h3>
+      <p class="text-muted small mb-0"><i class="bi bi-calendar-event me-1"></i>Travel Date: {{ travel_date }}</p>
+    </div>
+    <a href="{{ url_for('main.index', category=category) }}" class="btn btn-outline-primary btn-sm">
+      <i class="bi bi-sliders me-1"></i>Modify Search
+    </a>
+  </div>
+
+  <div class="row g-3">
+    {% for item in listings %}
+      <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 p-3 tg-hover-card">
+          <div class="card-body row align-items-center gy-3">
+            <div class="col-md-4">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <h5 class="fw-bold mb-0">{{ item.operator }}</h5>
+                <span class="badge bg-light text-dark border">{{ item.class }}</span>
+              </div>
+              <p class="text-muted small mb-2">ID: {{ item.id }}</p>
+              <div class="d-flex flex-wrap gap-1">
+                {% for amenity in item.amenities %}
+                  <span class="badge bg-primary-subtle text-primary fw-normal">{{ amenity }}</span>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="col-md-5">
+              <div class="d-flex align-items-center justify-content-between text-center">
+                <div>
+                  <div class="fw-bold fs-5">{{ item.departure }}</div>
+                  <div class="text-muted small">{{ item.origin }}</div>
+                </div>
+                <div class="px-3 flex-grow-1">
+                  <div class="text-muted small">{{ item.duration }}</div>
+                  <div class="border-top border-primary border-2 my-1"></div>
+                  <div class="text-primary small fw-semibold">Direct</div>
+                </div>
+                <div>
+                  <div class="fw-bold fs-5">{{ item.arrival }}</div>
+                  <div class="text-muted small">{{ item.destination }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3 text-md-end">
+              <div class="fs-4 fw-bold text-primary mb-2">${{ item.price }}</div>
+              <a href="{{ url_for('booking.select_seats', category=category, item_id=item.id, travel_date=travel_date) }}"
+                 class="btn btn-primary px-4 fw-semibold">
+                Select Seats <i class="bi bi-chevron-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

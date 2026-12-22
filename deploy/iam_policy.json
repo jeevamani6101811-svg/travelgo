@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TravelGoDynamoDBAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:GetItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:Query",
+        "dynamodb:DescribeTable"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/Users",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/Users/index/email-index",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/Bookings",
+        "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/Bookings/index/user_id-index"
+      ]
+    },
+    {
+      "Sid": "TravelGoSNSPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": "arn:aws:sns:REGION:ACCOUNT_ID:travelgo-notifications"
+    }
+  ]
+}

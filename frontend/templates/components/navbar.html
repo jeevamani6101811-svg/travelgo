@@ -1,0 +1,44 @@
+<nav class="navbar navbar-expand-lg navbar-dark tg-navbar sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="{{ url_for('main.index') }}">
+      <span class="tg-logo-badge d-inline-flex align-items-center justify-content-center rounded-3 bg-white text-primary">
+        <i class="bi bi-compass-fill"></i>
+      </span>
+      <span>TravelGo</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('booking.search', category='flight') }}"><i class="bi bi-airplane me-1"></i>Flights</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('booking.search', category='train') }}"><i class="bi bi-train-front me-1"></i>Trains</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('booking.search', category='bus') }}"><i class="bi bi-bus-front me-1"></i>Buses</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('booking.search', category='hotel') }}"><i class="bi bi-building me-1"></i>Hotels</a>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+        <a class="btn btn-outline-light btn-sm px-3" href="{{ url_for('booking.list_bookings') }}">
+          <i class="bi bi-journal-check me-1"></i>My Bookings
+        </a>
+        {% if session.get('user_email') %}
+          <span class="text-white small fw-semibold px-2">
+            <i class="bi bi-person-circle me-1"></i>{{ session.get('user_name') }}
+          </span>
+          <a class="btn btn-warning text-dark fw-semibold btn-sm px-3" href="{{ url_for('auth.logout') }}">Logout</a>
+        {% else %}
+          <a class="btn btn-light text-primary fw-semibold btn-sm px-3" href="{{ url_for('auth.login') }}">Login</a>
+          <a class="btn btn-warning text-dark fw-semibold btn-sm px-3" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>

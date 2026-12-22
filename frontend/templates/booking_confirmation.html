@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmed — TravelGo{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center">
+        <div class="text-success display-4 mb-3">
+          <i class="bi bi-check-circle-fill"></i>
+        </div>
+        <h2 class="fw-bold mb-2">Booking Confirmed!</h2>
+        <p class="text-muted mb-4">Your reservation has been saved. Reference: <strong class="text-primary">{{ booking.booking_ref }}</strong></p>
+
+        <div class="bg-light rounded-3 p-3 text-start small mb-4">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Category</span>
+            <span class="fw-semibold">{{ booking.category }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Operator</span>
+            <span class="fw-semibold">{{ booking.operator }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Route</span>
+            <span class="fw-semibold">{{ booking.origin }} &rarr; {{ booking.destination }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Passenger</span>
+            <span class="fw-semibold">{{ booking.passenger_name }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Seat / Room</span>
+            <span class="fw-semibold">{{ booking.seats }}</span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold fs-6 pt-2 border-top">
+            <span>Total Paid</span>
+            <span class="text-primary">${{ booking.price }}</span>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-2">
+          <a href="{{ url_for('booking.list_bookings') }}" class="btn btn-primary px-4">View My Bookings</a>
+          <a href="{{ url_for('main.index') }}" class="btn btn-outline-primary px-4">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

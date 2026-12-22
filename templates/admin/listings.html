@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+{% block title %}Manage Travel Listings — Admin — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="tg-page-header">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="h2 fw-bold mb-1"><i class="bi bi-list-check me-2"></i>Manage Travel Listings</h1>
+      <p class="mb-0 text-white text-opacity-90">Add, edit, toggle availability, or remove bus, train, flight, and hotel inventory.</p>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">&larr; Dashboard</a>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Add / Update Listing Form -->
+  <div class="tg-card p-4 mb-4">
+    <h5 class="fw-bold mb-3"><i class="bi bi-plus-circle text-primary me-2"></i>Add or Update Travel Listing</h5>
+    <form method="post" action="{{ url_for('admin_listings') }}" class="row g-3 needs-validation" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-md-2">
+        <label class="form-label">Listing ID (opt.)</label>
+        <input type="text" class="form-control" name="listing_id" placeholder="Auto or FLT-901">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Type *</label>
+        <select class="form-select" name="travel_type" required>
+          <option value="flight">Flight</option>
+          <option value="train">Train</option>
+          <option value="bus">Bus</option>
+          <option value="hotel">Hotel</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Provider Name *</label>
+        <input type="text" class="form-control" name="provider_name" placeholder="e.g. SkyLine Airways" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Service / Hotel Title *</label>
+        <input type="text" class="form-control" name="title" placeholder="e.g. SL-500 Morning Express" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Origin (optional for Hotel)</label>
+        <input type="text" class="form-control" name="origin" placeholder="New York">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Destination / City *</label>
+        <input type="text" class="form-control" name="destination" placeholder="Chicago" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Date *</label>
+        <input type="date" class="form-control" name="departure_date" value="{{ today_str }}" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Departure / Check-in</label>
+        <input type="time" class="form-control" name="departure_time" value="09:00">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Arrival / Check-out</label>
+        <input type="time" class="form-control" name="arrival_time" value="12:30">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Duration</label>
+        <input type="text" class="form-control" name="duration" placeholder="3h 30m">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Class / Room Type</label>
+        <input type="text" class="form-control" name="seat_class" value="Standard">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Price ({{ currency }}) *</label>
+        <input type="number" step="0.01" min="1" class="form-control" name="price" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Total Capacity *</label>
+        <input type="number" min="1" class="form-control" name="total_capacity" value="50" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Available Seats *</label>
+        <input type="number" min="0" class="form-control" name="available_seats" value="50" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Rating (1-5)</label>
+        <input type="number" step="0.1" min="1" max="5" class="form-control" name="rating" value="4.5">
+      </div>
+      <div class="col-md-5">
+        <label class="form-label">Amenities (comma-separated)</label>
+        <input type="text" class="form-control" name="amenities" placeholder="Wi-Fi, Meals, USB Power">
+      </div>
+      <div class="col-md-5">
+        <label class="form-label">Description</label>
+        <input type="text" class="form-control" name="description" placeholder="Short summary of the service or stay">
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-tg-primary w-100">Save Listing</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    {% for t, label in [('all', 'All'), ('bus', 'Buses'), ('train', 'Trains'), ('flight', 'Flights'), ('hotel', 'Hotels')] %}
+      <a href="{{ url_for('admin_listings', type=t) }}" class="btn btn-sm rounded-pill px-3 {% if type_filter == t %}btn-primary{% else %}btn-white bg-white border{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  <!-- Listings Table -->
+  <div class="tg-card p-4">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light small">
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Provider &amp; Title</th>
+            <th>Route / City</th>
+            <th>Date</th>
+            <th>Price</th>
+            <th>Seats</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody class="small">
+          {% for item in listings %}
+            <tr>
+              <td class="font-monospace fw-semibold">{{ item.listing_id }}</td>
+              <td><span class="tg-type-pill tg-type-{{ item.travel_type }}">{{ item.travel_type }}</span></td>
+              <td>
+                <div class="fw-semibold">{{ item.title }}</div>
+                <div class="text-muted">{{ item.provider_name }} &middot; {{ item.seat_class }}</div>
+              </td>
+              <td>{% if item.travel_type == 'hotel' %}{{ item.destination }}{% else %}{{ item.origin }} &rarr; {{ item.destination }}{% endif %}</td>
+              <td>{{ item.departure_date }}</td>
+              <td class="fw-bold">{{ item.price|currency }}</td>
+              <td>{{ item.available_seats }} / {{ item.total_capacity }}</td>
+              <td>
+                <span class="tg-status-badge {% if item.status == 'active' %}tg-status-confirmed{% else %}tg-status-cancelled{% endif %}">
+                  {{ item.status|upper }}
+                </span>
+              </td>
+              <td>
+                <div class="d-flex gap-1">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-primary rounded-pill px-2"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editListingModal"
+                    data-listing-id="{{ item.listing_id }}"
+                  >
+                    Edit
+                  </button>
+                  <form method="post" action="{{ url_for('admin_toggle_listing', listing_id=item.listing_id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-secondary rounded-pill px-2" title="Toggle Active/Inactive">
+                      {% if item.status == 'active' %}Pause{% else %}Activate{% endif %}
+                    </button>
+                  </form>
+                  <form method="post" action="{{ url_for('admin_delete_listing', listing_id=item.listing_id) }}" onsubmit="return confirm('Delete listing {{ item.listing_id }}?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="9" class="text-center text-muted py-4">No travel listings found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Listing Modal (calls PUT /api/listings/<listing_id>) -->
+<div class="modal fade" id="editListingModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <form id="edit-listing-form">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square text-primary me-2"></i>Edit Listing <code id="edit-listing-id-label"></code></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label class="form-label">Type</label>
+              <select class="form-select" name="travel_type" required>
+                <option value="flight">Flight</option>
+                <option value="train">Train</option>
+                <option value="bus">Bus</option>
+                <option value="hotel">Hotel</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Provider Name</label>
+              <input type="text" class="form-control" name="provider_name" required>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label">Title</label>
+              <input type="text" class="form-control" name="title" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Origin</label>
+              <input type="text" class="form-control" name="origin">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Destination</label>
+              <input type="text" class="form-control" name="destination" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Date</label>
+              <input type="date" class="form-control" name="departure_date" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Departure</label>
+              <input type="time" class="form-control" name="departure_time">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Arrival</label>
+              <input type="time" class="form-control" name="arrival_time">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Duration</label>
+              <input type="text" class="form-control" name="duration">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Class / Room</label>
+              <input type="text" class="form-control" name="seat_class">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Price ({{ currency }})</label>
+              <input type="number" step="0.01" min="1" class="form-control" name="price" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Total Capacity</label>
+              <input type="number" min="1" class="form-control" name="total_capacity" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Available Seats</label>
+              <input type="number" min="0" class="form-control" name="available_seats" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Rating</label>
+              <input type="number" step="0.1" min="1" max="5" class="form-control" name="rating">
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Amenities (comma-separated)</label>
+              <input type="text" class="form-control" name="amenities">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Status</label>
+              <select class="form-select" name="status">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <input type="text" class="form-control" name="description">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-light border rounded-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-tg-primary px-4">Update Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

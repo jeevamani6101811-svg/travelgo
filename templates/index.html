@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} — {{ app_tagline }}{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<section class="tg-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7 animate-fade-up">
+        <span class="tg-hero-badge">
+          <i class="bi bi-cloud-check-fill"></i>
+          {% if is_local_mode %}
+            Cloud-Ready Travel Platform &middot; Local Demo Mode
+          {% else %}
+            Cloud-Powered Unified Travel Platform &middot; AWS Live
+          {% endif %}
+        </span>
+        <h1 class="mb-3">Explore the World,<br>Book Your Journey.</h1>
+        <p class="tg-hero-subtitle mb-4">
+          Search, compare, and reserve buses, trains, flights, and hotels seamlessly from a single dashboard — with real-time availability and instant notifications.
+        </p>
+        <div class="d-flex flex-wrap gap-3 small fw-semibold text-white text-opacity-90">
+          <span><i class="bi bi-check-circle-fill text-info me-1"></i>Instant Booking ID</span>
+          <span><i class="bi bi-check-circle-fill text-info me-1"></i>Easy Cancellation</span>
+          <span><i class="bi bi-check-circle-fill text-info me-1"></i>Secure AWS Storage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Floating Search Card -->
+<section class="tg-search-wrapper container">
+  <div class="tg-search-card animate-fade-up animate-delay-1">
+    <div class="tg-mode-tabs" role="tablist" aria-label="Travel mode">
+      <button type="button" class="tg-mode-tab active" data-travel-mode="all">
+        <i class="bi bi-grid-fill"></i> All Options
+      </button>
+      <button type="button" class="tg-mode-tab" data-travel-mode="flight">
+        <i class="bi bi-airplane-fill"></i> Flights
+      </button>
+      <button type="button" class="tg-mode-tab" data-travel-mode="train">
+        <i class="bi bi-train-front-fill"></i> Trains
+      </button>
+      <button type="button" class="tg-mode-tab" data-travel-mode="bus">
+        <i class="bi bi-bus-front-fill"></i> Buses
+      </button>
+      <button type="button" class="tg-mode-tab" data-travel-mode="hotel">
+        <i class="bi bi-building-fill"></i> Hotels
+      </button>
+    </div>
+
+    <form action="{{ url_for('search') }}" method="get" class="row g-3 align-items-end">
+      <input type="hidden" name="type" id="search-travel-type" value="all">
+      <div class="col-md-6 col-lg" id="search-origin-group">
+        <label class="form-label" for="search-origin"><i class="bi bi-geo-alt me-1 text-primary"></i>From</label>
+        <input type="text" class="form-control" id="search-origin" name="origin" placeholder="e.g. New York">
+      </div>
+      <div class="col-md-6 col-lg">
+        <label class="form-label" id="search-dest-label" for="search-destination"><i class="bi bi-pin-map me-1 text-primary"></i>To</label>
+        <input type="text" class="form-control" id="search-destination" name="destination" placeholder="e.g. London, Miami">
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <label class="form-label" for="search-departure"><i class="bi bi-calendar-event me-1 text-primary"></i>Departure</label>
+        <input type="date" class="form-control" id="search-departure" name="departure_date" min="{{ today_str }}">
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <label class="form-label" for="search-return"><i class="bi bi-calendar-check me-1 text-muted"></i>Return <span class="fw-normal text-muted">(opt.)</span></label>
+        <input type="date" class="form-control" id="search-return" name="return_date" min="{{ today_str }}">
+      </div>
+      <div class="col-sm-6 col-lg-1" style="min-width: 112px;">
+        <label class="form-label" id="search-pax-label" for="search-passengers"><i class="bi bi-people me-1 text-primary"></i>Passengers</label>
+        <input type="number" class="form-control" id="search-passengers" name="passengers" min="1" max="10" value="1">
+      </div>
+      <div class="col-sm-6 col-lg-auto">
+        <button type="submit" class="btn btn-tg-primary w-100 px-4 py-2" style="height: 44px;">
+          <i class="bi bi-search me-1"></i>Search
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Travel Categories -->
+<section class="container mt-5 pt-2">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Everything You Need in One Place</h2>
+    <p class="text-muted mb-0">Choose your preferred mode of travel or browse curated stays worldwide.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-6 col-lg-3 animate-fade-up">
+      <a href="{{ url_for('buses') }}" class="text-decoration-none text-reset">
+        <div class="tg-card tg-card-hover p-4 h-100 text-center">
+          <div class="tg-category-icon mb-3"><i class="bi bi-bus-front-fill"></i></div>
+          <h5 class="fw-bold mb-1">Buses</h5>
+          <p class="small text-muted mb-2">AC sleepers &amp; express coaches</p>
+          <span class="badge bg-primary-subtle text-primary rounded-pill">{{ counts.bus }} Available</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-6 col-lg-3 animate-fade-up animate-delay-1">
+      <a href="{{ url_for('trains') }}" class="text-decoration-none text-reset">
+        <div class="tg-card tg-card-hover p-4 h-100 text-center">
+          <div class="tg-category-icon mb-3"><i class="bi bi-train-front-fill"></i></div>
+          <h5 class="fw-bold mb-1">Trains</h5>
+          <p class="small text-muted mb-2">High-speed &amp; scenic rail routes</p>
+          <span class="badge bg-primary-subtle text-primary rounded-pill">{{ counts.train }} Available</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-6 col-lg-3 animate-fade-up animate-delay-2">
+      <a href="{{ url_for('flights') }}" class="text-decoration-none text-reset">
+        <div class="tg-card tg-card-hover p-4 h-100 text-center">
+          <div class="tg-category-icon mb-3"><i class="bi bi-airplane-fill"></i></div>
+          <h5 class="fw-bold mb-1">Flights</h5>
+          <p class="small text-muted mb-2">Domestic &amp; international airfare</p>
+          <span class="badge bg-primary-subtle text-primary rounded-pill">{{ counts.flight }} Available</span>
+        </div>
+      </a>
+    </div>
+    <div class="col-6 col-lg-3 animate-fade-up animate-delay-3">
+      <a href="{{ url_for('hotels') }}" class="text-decoration-none text-reset">
+        <div class="tg-card tg-card-hover p-4 h-100 text-center">
+          <div class="tg-category-icon mb-3"><i class="bi bi-building-fill"></i></div>
+          <h5 class="fw-bold mb-1">Hotels</h5>
+          <p class="small text-muted mb-2">Resorts, suites &amp; boutique stays</p>
+          <span class="badge bg-primary-subtle text-primary rounded-pill">{{ counts.hotel }} Available</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Listings -->
+<section class="container mt-5 pt-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+    <div>
+      <h2 class="fw-bold mb-1">Top-Rated Travel Picks</h2>
+      <p class="text-muted mb-0">
+        {% if is_local_mode %}
+          Persistent local demo data (<code>instance/demo_data.json</code>) ready for Amazon DynamoDB deployment.
+        {% else %}
+          Live options loaded directly from Amazon DynamoDB.
+        {% endif %}
+      </p>
+    </div>
+    <a href="{{ url_for('search') }}" class="btn btn-tg-outline btn-sm">
+      View All Listings <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+
+  {% if db_error %}
+    <div class="alert alert-warning border-0 shadow-sm rounded-3">
+      <i class="bi bi-cloud-slash me-2"></i>
+      <strong>Database connection needed:</strong> Could not retrieve live listings from Amazon DynamoDB. Verify IAM role and table configuration, then run <code>python app.py --init-aws</code>.
+    </div>
+  {% elif featured %}
+    <div class="row g-4">
+      {% for item in featured %}
+        <div class="col-md-6 col-lg-4">
+          <div class="tg-card tg-card-hover p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="tg-type-pill tg-type-{{ item.travel_type }}">
+                <i class="bi {% if item.travel_type == 'flight' %}bi-airplane-fill{% elif item.travel_type == 'train' %}bi-train-front-fill{% elif item.travel_type == 'bus' %}bi-bus-front-fill{% else %}bi-building-fill{% endif %}"></i>
+                {{ item.travel_type }}
+              </span>
+              <span class="small fw-semibold text-warning-emphasis">
+                <i class="bi bi-star-fill text-warning me-1"></i>{{ '%.1f'|format(item.rating) }}
+              </span>
+            </div>
+            <h5 class="fw-bold mb-1">{{ item.title }}</h5>
+            <p class="small text-muted mb-2">{{ item.provider_name }} &middot; {{ item.seat_class }}</p>
+            <div class="bg-light rounded-3 p-2 px-3 mb-3 small">
+              {% if item.travel_type == 'hotel' %}
+                <i class="bi bi-geo-alt-fill text-primary me-1"></i><strong>{{ item.destination }}</strong>
+                <span class="text-muted ms-2">Check-in {{ item.departure_date }}</span>
+              {% else %}
+                <strong>{{ item.origin }}</strong>
+                <i class="bi bi-arrow-right text-primary mx-1"></i>
+                <strong>{{ item.destination }}</strong>
+                <div class="text-muted mt-1">{{ item.departure_date }} &middot; {{ item.departure_time }} – {{ item.arrival_time }} ({{ item.duration }})</div>
+              {% endif %}
+            </div>
+            <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+              <div>
+                <div class="fs-5 fw-bold text-primary">{{ item.price|currency }}</div>
+                <div class="small text-muted">{{ item.available_seats }} {% if item.travel_type == 'hotel' %}rooms{% else %}seats{% endif %} left</div>
+              </div>
+              <a href="{{ url_for('book', listing_id=item.listing_id, departure_date=item.departure_date) }}" class="btn btn-tg-primary btn-sm px-3">
+                Book Now
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="tg-card p-5 text-center text-muted">
+      <i class="bi bi-compass fs-1 text-primary d-block mb-2"></i>
+      No travel listings found yet. Seed sample data using <code>python app.py --seed-aws</code> or <code>--reset-demo</code>.
+    </div>
+  {% endif %}
+</section>
+
+<!-- Why TravelGo / Cloud Highlights -->
+<section class="container mt-5 pt-3">
+  <div class="tg-card p-4 p-lg-5 bg-white">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-5">
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">Why Choose TravelGo</span>
+        <h2 class="fw-bold mb-3">Reliable, Secure &amp; Cloud-Native</h2>
+        <p class="text-muted mb-0">
+          Every reservation is validated server-side and atomically committed to Amazon DynamoDB (or persistent local storage in demo mode) with instant SNS notifications.
+        </p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="p-3 rounded-3 bg-light h-100">
+              <i class="bi bi-lightning-charge-fill text-primary fs-4 mb-2 d-block"></i>
+              <h6 class="fw-bold mb-1">Atomic Seat Locking</h6>
+              <p class="small text-muted mb-0">DynamoDB transactions guarantee real availability on every booking and cancellation.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-3 rounded-3 bg-light h-100">
+              <i class="bi bi-envelope-check-fill text-primary fs-4 mb-2 d-block"></i>
+              <h6 class="fw-bold mb-1">Instant Email Alerts</h6>
+              <p class="small text-muted mb-0">Amazon SNS sends registration, confirmation, and cancellation notifications directly to you.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-3 rounded-3 bg-light h-100">
+              <i class="bi bi-shield-lock-fill text-primary fs-4 mb-2 d-block"></i>
+              <h6 class="fw-bold mb-1">Least-Privilege IAM</h6>
+              <p class="small text-muted mb-0">Zero credentials in code. Deployed with EC2 IAM instance roles and CSRF protection.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="p-3 rounded-3 bg-light h-100">
+              <i class="bi bi-speedometer2 text-primary fs-4 mb-2 d-block"></i>
+              <h6 class="fw-bold mb-1">Admin Control Panel</h6>
+              <p class="small text-muted mb-0">Manage users, monitor bookings, and edit travel listings effortlessly via REST APIs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

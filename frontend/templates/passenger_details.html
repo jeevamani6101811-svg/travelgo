@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Passenger Details — TravelGo{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row g-4 justify-content-center">
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h4 class="fw-bold mb-1">Passenger Details</h4>
+        <p class="text-muted small mb-4">Enter traveler information to complete your reservation.</p>
+
+        <form action="{{ url_for('booking.confirm_booking') }}" method="POST">
+          <input type="hidden" name="category" value="{{ category }}">
+          <input type="hidden" name="item_id" value="{{ item.id }}">
+          <input type="hidden" name="seats" value="{{ seats }}">
+          <input type="hidden" name="travel_date" value="{{ travel_date }}">
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="passengerName" class="form-label small fw-semibold">Full Name</label>
+              <input type="text" class="form-control" id="passengerName" name="passenger_name" placeholder="Alex Morgan" required>
+            </div>
+            <div class="col-md-6">
+              <label for="passengerEmail" class="form-label small fw-semibold">Email Address</label>
+              <input type="email" class="form-control" id="passengerEmail" name="passenger_email" placeholder="alex@example.com" required>
+            </div>
+            <div class="col-md-6">
+              <label for="passengerPhone" class="form-label small fw-semibold">Phone Number</label>
+              <input type="tel" class="form-control" id="passengerPhone" name="passenger_phone" placeholder="+1 555-0199" required>
+            </div>
+            <div class="col-md-6">
+              <label for="promoCode" class="form-label small fw-semibold">Promo Code (Optional)</label>
+              <input type="text" class="form-control" id="promoCode" name="promo_code" placeholder="e.g. FLY20">
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+            <a href="javascript:history.back()" class="btn btn-outline-secondary">Back</a>
+            <button type="submit" class="btn btn-primary btn-lg fs-6 fw-semibold px-4">
+              Confirm &amp; Book (${{ item.price }})
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+        <h5 class="fw-bold mb-3">Booking Summary</h5>
+        <p class="mb-1 fw-semibold">{{ item.operator }}</p>
+        <p class="text-muted small mb-2">{{ item.origin }} &rarr; {{ item.destination }}</p>
+        <hr>
+        <div class="d-flex justify-content-between small mb-2">
+          <span class="text-muted">Date</span>
+          <span class="fw-semibold">{{ travel_date }}</span>
+        </div>
+        <div class="d-flex justify-content-between small mb-2">
+          <span class="text-muted">Seat / Room</span>
+          <span class="fw-semibold text-primary">{{ seats }}</span>
+        </div>
+        <div class="d-flex justify-content-between fs-5 fw-bold mt-3">
+          <span>Total</span>
+          <span class="text-primary">${{ item.price }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

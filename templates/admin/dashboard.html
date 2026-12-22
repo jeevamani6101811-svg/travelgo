@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="tg-page-header">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="h2 fw-bold mb-1"><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</h1>
+      <p class="mb-0 text-white text-opacity-90">Monitor users, reservations, cancellations, and live travel inventory.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url_for('admin_users') }}" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold"><i class="bi bi-people me-1"></i>Users</a>
+      <a href="{{ url_for('admin_bookings') }}" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold"><i class="bi bi-journal-text me-1"></i>All Bookings</a>
+      <a href="{{ url_for('admin_listings') }}" class="btn btn-warning btn-sm rounded-pill px-3 fw-semibold"><i class="bi bi-list-ul me-1"></i>Manage Listings</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- KPI Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="tg-stat-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted">Registered Users</div>
+            <div class="fs-2 fw-bold text-primary">{{ stats.total_users }}</div>
+          </div>
+          <span class="tg-stat-icon bg-primary-subtle text-primary"><i class="bi bi-people-fill"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="tg-stat-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted">Confirmed Bookings</div>
+            <div class="fs-2 fw-bold text-success">{{ stats.confirmed_bookings }}</div>
+          </div>
+          <span class="tg-stat-icon bg-success-subtle text-success"><i class="bi bi-check-circle-fill"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="tg-stat-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted">Cancelled Bookings</div>
+            <div class="fs-2 fw-bold text-danger">{{ stats.cancelled_bookings }}</div>
+          </div>
+          <span class="tg-stat-icon bg-danger-subtle text-danger"><i class="bi bi-x-circle-fill"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="tg-stat-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="small text-muted">Confirmed Revenue</div>
+            <div class="fs-3 fw-bold text-primary">{{ stats.total_revenue|currency }}</div>
+          </div>
+          <span class="tg-stat-icon bg-info-subtle text-info-emphasis"><i class="bi bi-currency-dollar"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breakdown & Inventory -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="tg-card p-4 h-100">
+        <h5 class="fw-bold mb-3">Confirmed Bookings by Category</h5>
+        {% set denom = stats.confirmed_bookings if stats.confirmed_bookings > 0 else 1 %}
+        {% for t, label, icon in [('flight', 'Flights', 'bi-airplane-fill'), ('train', 'Trains', 'bi-train-front-fill'), ('bus', 'Buses', 'bi-bus-front-fill'), ('hotel', 'Hotels', 'bi-building-fill')] %}
+          {% set val = stats.by_type[t] %}
+          {% set pct = (val / denom * 100)|round|int %}
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small fw-semibold mb-1">
+              <span><i class="bi {{ icon }} text-primary me-1"></i>{{ label }}</span>
+              <span>{{ val }} ({{ pct }}%)</span>
+            </div>
+            <div class="tg-bar-track">
+              <div class="tg-bar-fill" style="width: {{ pct }}%;"></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="tg-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0">Active Listings Inventory</h5>
+          <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">{{ stats.active_listings }} Active</span>
+        </div>
+        <div class="row g-3 text-center">
+          {% for t, label, icon in [('bus', 'Buses', 'bi-bus-front-fill'), ('train', 'Trains', 'bi-train-front-fill'), ('flight', 'Flights', 'bi-airplane-fill'), ('hotel', 'Hotels', 'bi-building-fill')] %}
+            <div class="col-6">
+              <div class="bg-light rounded-3 p-3">
+                <i class="bi {{ icon }} text-primary fs-3 mb-1 d-block"></i>
+                <div class="fs-4 fw-bold">{{ stats.listings_by_type[t] }}</div>
+                <div class="small text-muted">{{ label }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Bookings Table -->
+  <div class="tg-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold mb-0">Recent Bookings</h5>
+      <a href="{{ url_for('admin_bookings') }}" class="btn btn-sm btn-outline-primary rounded-pill">View All</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light small">
+          <tr>
+            <th>Booking ID</th>
+            <th>User</th>
+            <th>Type</th>
+            <th>Service / Route</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody class="small">
+          {% for b in recent_bookings %}
+            <tr>
+              <td class="font-monospace fw-semibold text-primary">{{ b.booking_id }}</td>
+              <td>{{ b.passenger_name }}<div class="text-muted">{{ b.user_email }}</div></td>
+              <td><span class="tg-type-pill tg-type-{{ b.travel_type }}">{{ b.travel_type }}</span></td>
+              <td>
+                <div class="fw-semibold">{{ b.title }}</div>
+                <div class="text-muted">{% if b.travel_type == 'hotel' %}{{ b.destination }}{% else %}{{ b.origin }} &rarr; {{ b.destination }}{% endif %}</div>
+              </td>
+              <td>{{ b.travel_date }}</td>
+              <td class="fw-bold">{{ b.total_price|currency }}</td>
+              <td><span class="tg-status-badge tg-status-{{ b.status|lower }}">{{ b.status }}</span></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="7" class="text-center text-muted py-4">No bookings recorded yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent SNS Notifications -->
+  <div class="tg-card p-4 mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold mb-0"><i class="bi bi-bell-fill text-primary me-2"></i>Recent SNS Notifications</h5>
+      <span class="badge {% if is_local_mode %}bg-warning-subtle text-warning-emphasis{% else %}bg-success-subtle text-success{% endif %} rounded-pill px-3 py-1">
+        {% if is_local_mode %}Simulated Locally{% else %}Amazon SNS{% endif %}
+      </span>
+    </div>
+    <div class="d-grid gap-2">
+      {% for n in recent_notifications %}
+        <div class="bg-light rounded-3 p-3 small d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <span class="badge bg-primary-subtle text-primary rounded-pill me-1">{{ n.event_type }}</span>
+            <strong>{{ n.subject }}</strong>
+            <div class="text-muted mt-1">{{ n.message }}</div>
+          </div>
+          <div class="text-end text-muted">
+            <div>{{ n.recipient_email }}</div>
+            <div>{{ n.created_at|short_date }}</div>
+          </div>
+        </div>
+      {% else %}
+        <div class="text-muted small py-2">No notification events recorded yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

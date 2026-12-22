@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Server Error — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <div class="tg-card p-5 mx-auto" style="max-width: 540px;">
+    <div class="display-3 fw-bold text-danger mb-2">500</div>
+    <h1 class="h4 fw-bold mb-2">Something Went Wrong</h1>
+    <p class="text-muted mb-4">We encountered an unexpected error communicating with our cloud services. Please try again shortly.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-tg-primary px-4">Return Home</a>
+  </div>
+</div>
+{% endblock %}

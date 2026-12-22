@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="tg-auth-card animate-fade-up">
+    <div class="text-center mb-4">
+      <div class="tg-category-icon mx-auto mb-3"><i class="bi bi-shield-lock-fill"></i></div>
+      <h1 class="h3 fw-bold mb-1">Admin Console</h1>
+      <p class="text-muted small mb-0">Authorized administrator access only.</p>
+    </div>
+
+    <form method="post" class="needs-validation" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        <label class="form-label" for="email">Administrator Email</label>
+        <input type="email" class="form-control" id="email" name="email" value="{{ email }}" placeholder="admin@example.com" required>
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" class="form-control" id="password" name="password" required>
+      </div>
+      <button type="submit" class="btn btn-tg-primary w-100 py-2">
+        <i class="bi bi-shield-check me-1"></i>Sign In to Admin Panel
+      </button>
+    </form>
+    {% if is_local_mode %}
+      <div class="alert alert-info border-0 rounded-3 small mt-3 mb-0">
+        <div class="fw-semibold mb-1"><i class="bi bi-info-circle-fill me-1"></i>Local Demo Admin Account</div>
+        <div>Email: <code>{{ demo_admin_email }}</code> &middot; Password: <code>AdminGo@2026</code></div>
+      </div>
+    {% endif %}
+    <div class="text-center small mt-3">
+      <a href="{{ url_for('login') }}" class="text-muted text-decoration-none">&larr; Back to Customer Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

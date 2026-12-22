@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings — TravelGo{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">My Bookings</h2>
+      <p class="text-muted small mb-0">View, manage, or cancel your upcoming reservations.</p>
+    </div>
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-sm px-3">
+      <i class="bi bi-plus-lg me-1"></i>Book Another Trip
+    </a>
+  </div>
+
+  {% if bookings %}
+    <div class="row g-3">
+      {% for b in bookings %}
+        <div class="col-12">
+          <div class="card border-0 shadow-sm rounded-4 p-3">
+            <div class="card-body row align-items-center gy-3">
+              <div class="col-md-3">
+                <span class="badge bg-primary-subtle text-primary mb-1">{{ b.category }}</span>
+                <h5 class="fw-bold mb-1">{{ b.operator }}</h5>
+                <div class="text-muted small">Ref: <strong>{{ b.booking_ref }}</strong></div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="fw-semibold">{{ b.origin }} &rarr; {{ b.destination }}</div>
+                <div class="text-muted small">
+                  <i class="bi bi-calendar3 me-1"></i>{{ b.travel_date }} &bull;
+                  <i class="bi bi-person me-1"></i>{{ b.passenger_name }} &bull;
+                  Seat: <strong>{{ b.seats }}</strong>
+                </div>
+              </div>
+
+              <div class="col-md-2 text-md-center">
+                <div class="fs-5 fw-bold text-primary">${{ b.price }}</div>
+                {% if b.status == 'Confirmed' %}
+                  <span class="badge bg-success-subtle text-success">Confirmed</span>
+                {% else %}
+                  <span class="badge bg-danger-subtle text-danger">Cancelled</span>
+                {% endif %}
+              </div>
+
+              <div class="col-md-3 text-md-end">
+                {% if b.status == 'Confirmed' %}
+                  <form action="{{ url_for('booking.cancel_booking', booking_ref=b.booking_ref) }}" method="POST"
+                        onsubmit="return confirm('Cancel booking {{ b.booking_ref }}?');">
+                    <button type="submit" class="btn btn-outline-danger btn-sm px-3">
+                      <i class="bi bi-x-circle me-1"></i>Cancel Booking
+                    </button>
+                  </form>
+                {% else %}
+                  <span class="text-muted small">No actions available</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="bg-white p-5 rounded-4 shadow-sm text-center">
+      <i class="bi bi-suitcase2 display-4 text-muted mb-3 d-block"></i>
+      <h5 class="fw-bold">No bookings yet</h5>
+      <p class="text-muted mb-3">Start exploring flights, trains, buses, and hotels.</p>
+      <a href="{{ url_for('main.index') }}" class="btn btn-primary px-4">Explore Travel Options</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
