@@ -1,24 +1,29 @@
 {% extends "base.html" %}
 
 {% block content %}
-<!-- Hero & Search Section -->
-<section class="tg-hero py-5 text-white">
+<!-- Hero & Glassmorphism Search Panel -->
+<section class="tg-hero py-5 text-white d-flex align-items-center">
   <div class="container py-3">
     <div class="row justify-content-center text-center mb-4">
       <div class="col-lg-8">
-        <h1 class="display-5 fw-bold mb-2">Explore the World with TravelGo</h1>
-        <p class="lead opacity-75 mb-0">Book Flights, Trains, Buses, and Hotels effortlessly at the best prices.</p>
+        <span class="badge bg-white bg-opacity-25 text-white px-3 py-2 rounded-pill mb-3">
+          <i class="bi bi-stars me-1"></i>International Travel Platform
+        </span>
+        <h1 class="display-4 fw-bold mb-2">Explore The World With TravelGo</h1>
+        <p class="lead opacity-90 mb-3">Your Complete Travel Booking Partner</p>
+        <a href="#searchPanel" class="btn btn-light text-primary fw-semibold px-4 py-2 rounded-pill shadow-sm">
+          Start Your Journey <i class="bi bi-arrow-down-short ms-1"></i>
+        </a>
       </div>
     </div>
 
-    <div class="card border-0 shadow-lg rounded-4 p-3 p-md-4 text-dark mx-auto" style="max-width: 960px;">
-      <!-- Category Tabs -->
-      <ul class="nav nav-pills gap-2 mb-4" id="searchCategoryTabs" role="tablist">
+    <div id="searchPanel" class="tg-glass-panel rounded-4 p-3 p-md-4 text-dark mx-auto" style="max-width: 1040px;">
+      <ul class="nav nav-pills gap-2 mb-4" role="tablist">
         {% set cats = [
-          ('flight', 'Flights', 'bi-airplane'),
-          ('train', 'Trains', 'bi-train-front'),
-          ('bus', 'Buses', 'bi-bus-front'),
-          ('hotel', 'Hotels', 'bi-building')
+          ('bus', 'Bus', 'bi-bus-front'),
+          ('train', 'Train', 'bi-train-front'),
+          ('flight', 'Flight', 'bi-airplane'),
+          ('hotel', 'Hotel', 'bi-building')
         ] %}
         {% for key, label, icon in cats %}
           <li class="nav-item" role="presentation">
@@ -31,36 +36,37 @@
         {% endfor %}
       </ul>
 
-      <!-- Search Form -->
       <form action="{{ url_for('booking.search') }}" method="GET" class="row g-3 align-items-end">
         <input type="hidden" name="category" id="searchCategoryInput" value="{{ category }}">
 
-        <div class="col-md-4">
-          <label for="originInput" class="form-label small fw-semibold text-muted">From</label>
-          <div class="input-group">
-            <span class="input-group-text bg-light border-end-0"><i class="bi bi-geo-alt text-primary"></i></span>
-            <input type="text" class="form-control border-start-0" id="originInput" name="origin"
-              placeholder="e.g. New York">
-          </div>
+        <div class="col-md-3">
+          <label for="originInput" class="form-label small fw-semibold text-muted">Source</label>
+          <input type="text" class="form-control" id="originInput" name="origin" placeholder="From city">
         </div>
 
-        <div class="col-md-4">
-          <label for="destinationInput" class="form-label small fw-semibold text-muted">To</label>
-          <div class="input-group">
-            <span class="input-group-text bg-light border-end-0"><i class="bi bi-geo-alt-fill text-primary"></i></span>
-            <input type="text" class="form-control border-start-0" id="destinationInput" name="destination"
-              placeholder="e.g. Miami">
-          </div>
+        <div class="col-md-3">
+          <label for="destinationInput" class="form-label small fw-semibold text-muted">Destination</label>
+          <input type="text" class="form-control" id="destinationInput" name="destination" placeholder="To city">
         </div>
 
-        <div class="col-md-2">
+        <div class="col-6 col-md-2">
           <label for="travelDateInput" class="form-label small fw-semibold text-muted">Travel Date</label>
           <input type="date" class="form-control" id="travelDateInput" name="travel_date" value="2026-12-28" required>
         </div>
 
-        <div class="col-md-2 d-grid">
-          <button type="submit" class="btn btn-primary btn-lg fs-6 fw-semibold">
-            <i class="bi bi-search me-1"></i>Search
+        <div class="col-6 col-md-2">
+          <label for="returnDateInput" class="form-label small fw-semibold text-muted">Return Date</label>
+          <input type="date" class="form-control" id="returnDateInput" name="return_date">
+        </div>
+
+        <div class="col-6 col-md-1">
+          <label for="guestsInput" class="form-label small fw-semibold text-muted">Guests</label>
+          <input type="number" class="form-control" id="guestsInput" name="guests" value="1" min="1" max="10">
+        </div>
+
+        <div class="col-6 col-md-1 d-grid">
+          <button type="submit" class="btn tg-btn-gradient py-2 fw-semibold">
+            <i class="bi bi-search"></i>
           </button>
         </div>
       </form>
@@ -70,26 +76,36 @@
 
 <!-- Popular Destinations -->
 <section class="container py-5">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h2 class="fw-bold mb-1">Popular Destinations</h2>
-      <p class="text-muted mb-0">Handpicked routes and stays loved by travelers.</p>
-    </div>
+  <div class="text-center mb-5">
+    <h2 class="fw-bold mb-1">Popular Destinations</h2>
+    <p class="text-muted">Discover iconic cities and tropical escapes around the globe.</p>
   </div>
+
+  {% set world_destinations = [
+    {'name': 'Dubai', 'tag': 'Luxury & Skyline', 'price': 499, 'cat': 'flight', 'img': 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80'},
+    {'name': 'Bali', 'tag': 'Tropical Paradise', 'price': 389, 'cat': 'hotel', 'img': 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80'},
+    {'name': 'Paris', 'tag': 'City of Lights', 'price': 450, 'cat': 'flight', 'img': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80'},
+    {'name': 'Goa', 'tag': 'Beaches & Nightlife', 'price': 129, 'cat': 'bus', 'img': 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80'},
+    {'name': 'Singapore', 'tag': 'Garden Metropolis', 'price': 420, 'cat': 'flight', 'img': 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80'},
+    {'name': 'London', 'tag': 'Historic & Modern', 'price': 480, 'cat': 'train', 'img': 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80'}
+  ] %}
+
   <div class="row g-4">
-    {% for dest in destinations %}
-      <div class="col-sm-6 col-lg-3">
-        <div class="card border-0 shadow-sm h-100 tg-hover-card rounded-4 overflow-hidden">
-          <div class="tg-dest-banner bg-primary bg-gradient text-white p-4 d-flex flex-column justify-content-between">
-            <span class="badge bg-white text-primary align-self-start">{{ dest.badge }}</span>
-            <h4 class="fw-bold mb-0 mt-4">{{ dest.city }}</h4>
+    {% for d in world_destinations %}
+      <div class="col-sm-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden tg-hover-card h-100">
+          <div class="overflow-hidden">
+            <img src="{{ d.img }}" class="card-img-top tg-dest-img" alt="{{ d.name }}">
           </div>
-          <div class="card-body d-flex flex-column justify-content-between">
-            <p class="text-muted small mb-3">{{ dest.tagline }}</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <span class="fw-bold text-primary">From ${{ dest.starting_price }}</span>
-              <a href="{{ url_for('booking.search', category=dest.category, destination=dest.city) }}"
-                 class="btn btn-outline-primary btn-sm rounded-pill px-3">Explore</a>
+          <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+              <h5 class="fw-bold mb-1">{{ d.name }}</h5>
+              <p class="text-muted small mb-0">{{ d.tag }}</p>
+            </div>
+            <div class="text-end">
+              <div class="fw-bold text-primary mb-1">From ${{ d.price }}</div>
+              <a href="{{ url_for('booking.search', category=d.cat, destination=d.name) }}"
+                 class="btn btn-sm btn-outline-primary rounded-pill px-3">Explore</a>
             </div>
           </div>
         </div>
@@ -98,25 +114,32 @@
   </div>
 </section>
 
-<!-- Travel Offers -->
+<!-- Colourful Service Cards -->
 <section class="bg-white py-5 border-top">
   <div class="container">
-    <h2 class="fw-bold mb-1">Exclusive Travel Offers</h2>
-    <p class="text-muted mb-4">Apply these promo codes at checkout for instant savings.</p>
-    <div class="row g-4">
-      {% for offer in offers %}
-        <div class="col-md-4">
-          <div class="card border border-primary-subtle bg-light-subtle h-100 rounded-4 p-3">
-            <div class="card-body d-flex flex-column justify-content-between">
-              <div>
-                <span class="badge bg-primary mb-2">CODE: {{ offer.code }}</span>
-                <h5 class="fw-bold">{{ offer.title }}</h5>
-                <p class="text-muted small">{{ offer.description }}</p>
+    <div class="text-center mb-5">
+      <h2 class="fw-bold mb-1">Our Travel Services</h2>
+      <p class="text-muted">Everything you need for a seamless journey.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {% set services = [
+        ('Bus Booking', 'Comfortable intercity coaches', 'bi-bus-front-fill', 'tg-service-blue', 'bus'),
+        ('Train Booking', 'High-speed & scenic rail', 'bi-train-front-fill', 'tg-service-green', 'train'),
+        ('Flight Booking', 'Domestic & international air', 'bi-airplane-fill', 'tg-service-purple', 'flight'),
+        ('Hotel Booking', 'Curated luxury & budget stays', 'bi-building-fill', 'tg-service-orange', 'hotel'),
+        ('Secure Booking', 'Protected payments & alerts', 'bi-shield-check', 'tg-service-pink', 'flight')
+      ] %}
+      {% for title, desc, icon, cls, cat in services %}
+        <div class="col-6 col-md-4 col-lg">
+          <a href="{{ url_for('booking.search', category=cat) }}" class="text-decoration-none">
+            <div class="card border-0 text-white {{ cls }} rounded-4 p-3 h-100 tg-hover-card shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi {{ icon }} fs-1 mb-3 d-block"></i>
+                <h6 class="fw-bold mb-1">{{ title }}</h6>
+                <p class="small opacity-75 mb-0">{{ desc }}</p>
               </div>
-              <a href="{{ url_for('booking.search', category=offer.category) }}"
-                 class="btn btn-primary btn-sm align-self-start mt-2">Book Now</a>
             </div>
-          </div>
+          </a>
         </div>
       {% endfor %}
     </div>

@@ -5,33 +5,49 @@
 {% block content %}
 <div class="container py-5">
   <div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-      <div class="card border-0 shadow-sm rounded-4 p-4">
-        <div class="text-center mb-4">
-          <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-2">Join TravelGo</span>
-          <h3 class="fw-bold">Create Your Account</h3>
-          <p class="text-muted small">Start booking Bus, Train, Flight, and Hotel trips.</p>
+    <div class="col-lg-9">
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="row g-0">
+          <div class="col-md-5 tg-auth-bg text-white p-4 p-md-5 d-flex flex-column justify-content-between">
+            <div>
+              <h3 class="fw-bold mb-2">Join TravelGo</h3>
+              <p class="small opacity-75">Create your free account and start booking Buses, Trains, Flights, and Hotels.</p>
+            </div>
+            <div class="small opacity-75">
+              <i class="bi bi-globe-americas me-1"></i>Trusted by travelers worldwide
+            </div>
+          </div>
+          <div class="col-md-7 p-4 p-md-5 bg-white">
+            <h4 class="fw-bold mb-1">Create Account</h4>
+            <p class="text-muted small mb-4">Fill in your details to get started.</p>
+            <form method="POST" action="{{ url_for('auth.register') }}">
+              <div class="mb-3">
+                <label for="regName" class="form-label small fw-semibold">Full Name</label>
+                <input type="text" class="form-control" id="regName" name="full_name" placeholder="Alex Morgan" required>
+              </div>
+              <div class="mb-3">
+                <label for="regEmail" class="form-label small fw-semibold">Email Address</label>
+                <input type="email" class="form-control" id="regEmail" name="email" placeholder="you@example.com" required>
+              </div>
+              <div class="row g-2 mb-4">
+                <div class="col-sm-6">
+                  <label for="regPassword" class="form-label small fw-semibold">Password</label>
+                  <input type="password" class="form-control" id="regPassword" name="password" minlength="6" placeholder="Min 6 chars" required>
+                </div>
+                <div class="col-sm-6">
+                  <label for="regConfirm" class="form-label small fw-semibold">Confirm Password</label>
+                  <input type="password" class="form-control" id="regConfirm" name="confirm_password" minlength="6" placeholder="Repeat password" required>
+                </div>
+              </div>
+              <div class="d-grid">
+                <button type="submit" class="btn tg-btn-gradient py-2 fw-semibold">Create Account</button>
+              </div>
+            </form>
+            <p class="text-center text-muted small mt-4 mb-0">
+              Already have an account? <a href="{{ url_for('auth.login') }}" class="text-primary fw-semibold text-decoration-none">Sign in</a>
+            </p>
+          </div>
         </div>
-        <form method="POST" action="{{ url_for('auth.register') }}">
-          <div class="mb-3">
-            <label for="regName" class="form-label small fw-semibold">Full Name</label>
-            <input type="text" class="form-control" id="regName" name="full_name" placeholder="Alex Morgan" required>
-          </div>
-          <div class="mb-3">
-            <label for="regEmail" class="form-label small fw-semibold">Email Address</label>
-            <input type="email" class="form-control" id="regEmail" name="email" placeholder="you@example.com" required>
-          </div>
-          <div class="mb-3">
-            <label for="regPassword" class="form-label small fw-semibold">Password</label>
-            <input type="password" class="form-control" id="regPassword" name="password" placeholder="Create a password" required>
-          </div>
-          <div class="d-grid mt-4">
-            <button type="submit" class="btn btn-primary btn-lg fs-6 fw-semibold">Create Account</button>
-          </div>
-        </form>
-        <p class="text-center text-muted small mt-4 mb-0">
-          Already have an account? <a href="{{ url_for('auth.login') }}" class="text-primary fw-semibold text-decoration-none">Sign in</a>
-        </p>
       </div>
     </div>
   </div>

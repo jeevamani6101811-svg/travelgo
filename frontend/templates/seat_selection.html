@@ -41,14 +41,14 @@
           <li class="mb-2"><strong>Route:</strong> {{ item.origin }} &rarr; {{ item.destination }}</li>
           <li class="mb-2"><strong>Date:</strong> {{ travel_date }}</li>
           <li class="mb-2"><strong>Selected Seat:</strong> <span id="selectedSeatLabel" class="fw-bold text-primary">None</span></li>
-          <li class="fs-5 fw-bold text-dark mt-3">Total: ${{ item.price }}</li>
+          <li class="fs-5 fw-bold text-dark mt-3">Total: <span id="totalPriceLabel" class="text-primary">${{ item.price }}</span></li>
         </ul>
 
         <form action="{{ url_for('booking.passenger_details') }}" method="POST">
           <input type="hidden" name="category" value="{{ category }}">
           <input type="hidden" name="item_id" value="{{ item.id }}">
           <input type="hidden" name="travel_date" value="{{ travel_date }}">
-          <input type="hidden" name="seats" id="selectedSeatInput" value="1A">
+          <input type="hidden" name="seats" id="selectedSeatInput" value="1A" data-price="{{ item.price }}">
           <div class="d-grid">
             <button type="submit" id="continueToPassengerBtn" class="btn btn-primary btn-lg fs-6 fw-semibold">
               Continue to Passenger Details

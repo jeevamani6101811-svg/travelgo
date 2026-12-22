@@ -9,9 +9,37 @@
       <h2 class="fw-bold mb-1">My Bookings</h2>
       <p class="text-muted small mb-0">View, manage, or cancel your upcoming reservations.</p>
     </div>
-    <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-sm px-3">
+    <a href="{{ url_for('main.index') }}" class="btn tg-btn-gradient btn-sm px-3">
       <i class="bi bi-plus-lg me-1"></i>Book Another Trip
     </a>
+  </div>
+
+  <!-- Dashboard Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+        <div class="fs-4 fw-bold text-primary">{{ bookings | length }}</div>
+        <div class="small text-muted">Total Bookings</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+        <div class="fs-4 fw-bold text-success">{{ bookings | selectattr('status', 'equalto', 'Confirmed') | list | length }}</div>
+        <div class="small text-muted">Upcoming Trips</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+        <div class="fs-4 fw-bold text-info">0</div>
+        <div class="small text-muted">Completed Trips</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+        <div class="fs-4 fw-bold text-danger">{{ bookings | selectattr('status', 'equalto', 'Cancelled') | list | length }}</div>
+        <div class="small text-muted">Cancelled</div>
+      </div>
+    </div>
   </div>
 
   {% if bookings %}

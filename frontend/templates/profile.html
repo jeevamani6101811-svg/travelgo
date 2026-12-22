@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile — TravelGo{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+        <div class="mx-auto mb-3 rounded-circle tg-btn-gradient d-flex align-items-center justify-content-center" style="width: 72px; height: 72px;">
+          <i class="bi bi-person-fill fs-2"></i>
+        </div>
+        <h4 class="fw-bold mb-1">{{ session.get('user_name', 'Traveler') }}</h4>
+        <p class="text-muted small mb-3">{{ session.get('user_email', '') }}</p>
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">Verified Traveler</span>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="row g-3 mb-4">
+        <div class="col-4">
+          <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+            <div class="fs-3 fw-bold text-primary">{{ stats.total }}</div>
+            <div class="small text-muted">Total Bookings</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+            <div class="fs-3 fw-bold text-success">{{ stats.confirmed }}</div>
+            <div class="small text-muted">Confirmed</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+            <div class="fs-3 fw-bold text-danger">{{ stats.cancelled }}</div>
+            <div class="small text-muted">Cancelled</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h5 class="fw-bold mb-3">Edit Profile</h5>
+        <form method="POST" action="{{ url_for('main.profile') }}">
+          <div class="mb-3">
+            <label for="profileName" class="form-label small fw-semibold">Full Name</label>
+            <input type="text" class="form-control" id="profileName" name="full_name" value="{{ session.get('user_name', '') }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Email Address</label>
+            <input type="email" class="form-control bg-light" value="{{ session.get('user_email', '') }}" disabled>
+          </div>
+          <button type="submit" class="btn tg-btn-gradient px-4 fw-semibold">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

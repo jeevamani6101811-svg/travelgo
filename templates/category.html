@@ -46,6 +46,81 @@
     </form>
   </div>
 
+  <!-- Visual Category Cards (Demo Showcase) -->
+  {% if travel_type == 'bus' %}
+    {% set cat_cards = [
+      {'name': 'Normal Seater Bus', 'desc': 'Affordable everyday intercity seating.', 'fac': ['2x2 Seating', 'Luggage Rack', 'Reading Light'], 'price': '$18 - $30', 'img': 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'AC Seater Bus', 'desc': 'Climate-controlled comfortable coach.', 'fac': ['Air Conditioning', 'Pushback Seats', 'USB Port'], 'price': '$25 - $42', 'img': 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Semi Sleeper Bus', 'desc': 'Extra recline with calf support.', 'fac': ['Semi-Recliner', 'Wi-Fi', 'Charging Point'], 'price': '$30 - $48', 'img': 'https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'AC Sleeper Bus', 'desc': 'Private berths for overnight travel.', 'fac': ['Full Sleeper Berth', 'AC', 'Blanket & Pillow'], 'price': '$40 - $65', 'img': 'https://images.unsplash.com/photo-1557223562-6c77ef16210f?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Non-AC Sleeper Bus', 'desc': 'Budget-friendly overnight sleeper.', 'fac': ['Sleeper Berth', 'Fresh Air Vent', 'Reading Lamp'], 'price': '$22 - $35', 'img': 'https://images.unsplash.com/photo-1564694202779-bc908c327862?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Volvo Multi-Axle', 'desc': 'Smooth suspension long-haul highway coach.', 'fac': ['Multi-Axle Ride', 'Entertainment', 'AC'], 'price': '$45 - $75', 'img': 'https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Luxury Sleeper Bus', 'desc': 'Premium cabin-style sleeper pods.', 'fac': ['Private Pod', 'Personal Screen', 'Refreshments'], 'price': '$65 - $95', 'img': 'https://images.unsplash.com/photo-1509749837427-ac94a2553d0e?auto=format&fit=crop&w=700&q=80'}
+    ] %}
+  {% elif travel_type == 'train' %}
+    {% set cat_cards = [
+      {'name': 'General Class', 'desc': 'Economical unreserved/open seating.', 'fac': ['Open Seating', 'Overhead Racks'], 'price': '$12 - $25', 'img': 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Sleeper Class', 'desc': 'Classic 3-tier non-AC overnight berths.', 'fac': ['Sleeper Berths', 'Charging Sockets'], 'price': '$25 - $45', 'img': 'https://images.unsplash.com/photo-1515165562839-978bbcf18277?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'AC 3 Tier (3A)', 'desc': 'Air-conditioned 3-tier sleeper coach.', 'fac': ['AC', 'Bedding Included', 'Reading Light'], 'price': '$45 - $75', 'img': 'https://images.unsplash.com/photo-1532105956626-9569c03602f6?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'AC 2 Tier (2A)', 'desc': 'Spacious 2-tier AC berths with curtains.', 'fac': ['AC', 'Privacy Curtains', 'Extra Legroom'], 'price': '$65 - $105', 'img': 'https://images.unsplash.com/photo-1527684651001-731c474bbb5a?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'AC First Class (1A)', 'desc': 'Private lockable cabins & premium dining.', 'fac': ['Private Cabin', 'Meals Included', 'Attendant'], 'price': '$110 - $180', 'img': 'https://images.unsplash.com/photo-1541427468627-a89a96e5ca1d?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Chair Car (CC)', 'desc': 'Comfortable daytime AC recliner seating.', 'fac': ['AC', 'Tray Table', 'Wi-Fi'], 'price': '$35 - $60', 'img': 'https://images.unsplash.com/photo-1556695736-d287caebc48e?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Executive Chair Car (EC)', 'desc': 'Wide 2x2 luxury daytime seating.', 'fac': ['Wide Recliners', 'Gourmet Snacks', 'Power'], 'price': '$75 - $125', 'img': 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80'}
+    ] %}
+  {% elif travel_type == 'flight' %}
+    {% set cat_cards = [
+      {'name': 'Economy Class', 'desc': 'Great value airfare with standard comfort.', 'fac': ['1 Carry-on', 'In-flight Entertainment', 'Snacks'], 'price': '$149 - $320', 'img': 'https://images.unsplash.com/photo-1540339832862-474599807836?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Premium Economy', 'desc': 'Wider seats, extra legroom & priority boarding.', 'fac': ['Extra Legroom', 'Priority Check-in', '2 Bags'], 'price': '$320 - $580', 'img': 'https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Business Class', 'desc': 'Lie-flat beds, lounge access & fine dining.', 'fac': ['Lie-Flat Seat', 'Airport Lounge', 'Gourmet Meal'], 'price': '$850 - $1,650', 'img': 'https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'First Class', 'desc': 'Private suites & bespoke concierge service.', 'fac': ['Private Suite', 'Chauffeur', 'Fine Dining'], 'price': '$1,900 - $3,800', 'img': 'https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=700&q=80'}
+    ] %}
+  {% else %}
+    {% set cat_cards = [
+      {'name': 'Budget Hotels', 'desc': 'Clean, cozy rooms at unbeatable rates.', 'fac': ['Free Wi-Fi', '24/7 Front Desk', 'AC'], 'price': '$45 - $85 / night', 'img': 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Standard Hotels', 'desc': 'Reliable comfort for business & leisure.', 'fac': ['Breakfast', 'Wi-Fi', 'Room Service'], 'price': '$85 - $135 / night', 'img': 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80'},
+      {'name': '3-Star Hotels', 'desc': 'Modern amenities & central locations.', 'fac': ['Fitness Center', 'Restaurant', 'Wi-Fi'], 'price': '$120 - $180 / night', 'img': 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=80'},
+      {'name': '4-Star Hotels', 'desc': 'Upscale rooms, pool & concierge.', 'fac': ['Swimming Pool', 'Spa', 'Fine Dining'], 'price': '$180 - $290 / night', 'img': 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=700&q=80'},
+      {'name': '5-Star Hotels', 'desc': 'World-class luxury & panoramic views.', 'fac': ['Butler Service', 'Infinity Pool', 'Lounge'], 'price': '$320 - $590 / night', 'img': 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=80'},
+      {'name': 'Luxury Resorts', 'desc': 'Beachfront villas & all-inclusive retreats.', 'fac': ['Private Beach', 'All-Inclusive', 'Wellness Spa'], 'price': '$450 - $950 / night', 'img': 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=700&q=80'}
+    ] %}
+  {% endif %}
+
+  <div class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h3 class="h4 fw-bold mb-1">Explore {{ meta.title }} Categories</h3>
+        <p class="text-muted small mb-0">Indicative demo categories &amp; fare ranges. Select a category to view available listings.</p>
+      </div>
+      <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">Demo Showcase</span>
+    </div>
+    <div class="row g-4">
+      {% for c in cat_cards %}
+        <div class="col-sm-6 col-lg-4">
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden tg-dest-card h-100">
+            <div class="overflow-hidden position-relative">
+              <img src="{{ c.img }}" class="card-img-top tg-dest-img" alt="{{ c.name }}">
+              <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-3">{{ c.price }}</span>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="fw-bold mb-1">{{ c.name }}</h5>
+                <p class="text-muted small mb-2">{{ c.desc }}</p>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  {% for f in c.fac %}
+                    <span class="badge bg-light text-dark border fw-normal">{{ f }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+              <a href="{{ url_for('search', type=travel_type) }}" class="btn btn-tg-primary btn-sm w-100 rounded-pill fw-semibold">
+                View {{ travel_type | title }}s <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h5 class="fw-bold mb-0">{{ results|length }} {{ travel_type|capitalize }} Option{% if results|length != 1 %}s{% endif %}</h5>
     <div class="d-flex gap-2 small">

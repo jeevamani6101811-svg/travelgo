@@ -1,16 +1,43 @@
-<footer class="bg-white border-top py-4 mt-auto">
+<footer class="tg-footer pt-5 pb-4 mt-auto">
   <div class="container">
-    <div class="row align-items-center gy-2">
-      <div class="col-md-6 text-center text-md-start">
-        <span class="fw-bold text-primary">TravelGo</span>
-        <span class="text-muted small ms-2">&copy; 2026 TravelGo. All rights reserved.</span>
+    <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
+      <div class="col-lg-4">
+        <h5 class="fw-bold text-white mb-2"><i class="bi bi-airplane-engines-fill text-info me-2"></i>TravelGo</h5>
+        <p class="small text-secondary mb-3">
+          Your complete international travel booking partner for Buses, Trains, Flights, and Hotels.
+        </p>
+        <div class="d-flex gap-3 fs-5">
+          <a href="#" class="text-secondary text-decoration-none" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-secondary text-decoration-none" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-secondary text-decoration-none" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-secondary text-decoration-none" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
       </div>
-      <div class="col-md-6 text-center text-md-end small text-muted">
-        <a href="{{ url_for('booking.search', category='flight') }}" class="text-decoration-none text-muted me-3">Flights</a>
-        <a href="{{ url_for('booking.search', category='train') }}" class="text-decoration-none text-muted me-3">Trains</a>
-        <a href="{{ url_for('booking.search', category='bus') }}" class="text-decoration-none text-muted me-3">Buses</a>
-        <a href="{{ url_for('booking.search', category='hotel') }}" class="text-decoration-none text-muted">Hotels</a>
+      <div class="col-6 col-lg-2">
+        <h6 class="text-white fw-semibold mb-3">Explore</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="{{ url_for('booking.search', category='bus') }}" class="text-secondary text-decoration-none">Bus Booking</a></li>
+          <li><a href="{{ url_for('booking.search', category='train') }}" class="text-secondary text-decoration-none">Train Booking</a></li>
+          <li><a href="{{ url_for('booking.search', category='flight') }}" class="text-secondary text-decoration-none">Flight Booking</a></li>
+          <li><a href="{{ url_for('booking.search', category='hotel') }}" class="text-secondary text-decoration-none">Hotel Booking</a></li>
+        </ul>
       </div>
+      <div class="col-6 col-lg-3">
+        <h6 class="text-white fw-semibold mb-3">Support</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="#" class="text-secondary text-decoration-none">Customer Support</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Privacy Policy</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="text-white fw-semibold mb-3">Contact</h6>
+        <p class="small text-secondary mb-1"><i class="bi bi-envelope me-2 text-info"></i>support@travelgo.com</p>
+        <p class="small text-secondary mb-0"><i class="bi bi-telephone me-2 text-info"></i>+1 (800) 555-0199</p>
+      </div>
+    </div>
+    <div class="pt-3 text-center small text-secondary">
+      &copy; 2026 TravelGo. All rights reserved.
     </div>
   </div>
 </footer>
